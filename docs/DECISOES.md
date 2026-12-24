@@ -45,6 +45,7 @@ Spec vigente: [`SPEC-001_DevQuiz_Spec_v1.6.md`](SPEC-001_DevQuiz_Spec_v1.6.md). 
 | D36 | 12/2026 | Cache de categorias e níveis usa TTL de 10 minutos; modos mantém 1 hora. Categorias normalizam página (mín. 0) e tamanho (1–50) antes de formar a chave | RNF019 | Vigente |
 | D37 | 12/2026 | `POST /api/partidas` usa `parametros` polimórfico, discriminado por `modo`; compatibilidade com o corpo plano e acessores legados foi removida | RF031, ARQ014 | Vigente |
 | D38 | 12/2026 | `modo` é obrigatório em `POST /api/partidas`; campo ausente ou nulo é rejeitado e não existe fallback para `TRADICIONAL` | RF031 | Vigente |
+| D39 | 12/2026 | Categoria expõe `icone` no catálogo; o campo armazena somente o identificador namespaced `colecao:slug` para resolução no fornecedor pelo frontend, nunca URL ou arquivo | — | Vigente |
 | P01 | — | ~~V3 do banco: modo da partida, critérios aplicados e snapshots de scores~~ | 9 | **Resolvida** (D27) |
 | P02 | — | Desempenho (RF016): nível escolhido na partida (atual) ou nível original da pergunta | 9 | Pendente |
 | P03 | — | Abrangência da regra "prevalece o nível escolhido" (RN063), inclusive na partida tradicional | 9 | Pendente |

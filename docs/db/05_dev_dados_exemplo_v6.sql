@@ -40,8 +40,8 @@ BEGIN
     VALUES ('Jogador Exemplo', 'jogador.exemplo@devquiz.local', 'HASH_FICTICIO_NAO_USAR')
     RETURNING ID_USUARIO INTO v_usuario;
 
-    INSERT INTO CATEGORIA (NM_CATEGORIA, DS_CATEGORIA)
-    VALUES ('Java', 'Linguagem Java e seus recursos')
+    INSERT INTO CATEGORIA (NM_CATEGORIA, DS_CATEGORIA, CD_ICONE)
+    VALUES ('Java', 'Linguagem Java e seus recursos', 'simple-icons:java')
     RETURNING ID_CATEGORIA INTO v_categoria;
 
     INSERT INTO ASSUNTO (ID_CATEGORIA, NM_ASSUNTO) VALUES (v_categoria, 'Fundamentos de Java')

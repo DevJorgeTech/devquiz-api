@@ -7,6 +7,7 @@ import org.springframework.context.annotation.PropertySource;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
+@PropertySource(value = "File:.env", ignoreResourceNotFound = true)
 public class DevQuizApplication {
 
     public static void main(String[] args) {

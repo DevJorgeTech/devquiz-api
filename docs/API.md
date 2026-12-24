@@ -23,6 +23,8 @@ correlacionar com o log, sem expor detalhes internos.
 | GET | `/api/usuarios/{usuarioId}/partidas?page=0&size=10` | Histórico paginado (máx. 50 por página) |
 | GET | `/api/usuarios/{usuarioId}/desempenho` | Desempenho por categoria e nível |
 
+Cada categoria inclui `icone`, um identificador namespaced no formato `colecao:slug` (por exemplo, `simple-icons:java`) que o frontend resolve no fornecedor de ícones. O campo pode ser nulo para categorias ainda sem ícone; a API não transfere URLs nem arquivos de imagem.
+
 ## Paginação
 
 Listagens paginadas (`/api/categorias`, `/api/usuarios/{id}/partidas`) aceitam `page` (base 0) e `size`, e
