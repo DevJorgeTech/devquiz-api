@@ -30,10 +30,12 @@ class CatalogoControllerTest {
     @Test
     void listaCategoriasComPaginacaoPadrao() throws Exception {
         when(catalogoService.listarCategorias(0, 20)).thenReturn(
-                new PaginaResponse<>(List.of(new CategoriaResponse(1L, "Java", "Linguagem")), 0, 20, 1, 1));
+                new PaginaResponse<>(List.of(new CategoriaResponse(1L, "Java", "Linguagem", "simple-icons:java")),
+                        0, 20, 1, 1));
         mvc.perform(get("/api/categorias"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.conteudo[0].nome").value("Java"));
+                .andExpect(jsonPath("$.conteudo[0].nome").value("Java"))
+                .andExpect(jsonPath("$.conteudo[0].icone").value("simple-icons:java"));
     }
 
     @Test
