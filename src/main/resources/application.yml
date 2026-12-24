@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: devquiz
+
+  # --- Oracle Database -------------------------------------------------------
+  # Ajuste via variáveis de ambiente. O service name depende da sua instalação
+  # (ex.: FREEPDB1 no Oracle Free 23ai, XEPDB1 no Oracle XE 21c, ORCLPDB1 em outras).
+  datasource:
+    url: ${DEVQUIZ_DB_URL}
+    username: ${DEVQUIZ_DB_USER}
+    password: ${DEVQUIZ_DB_PASSWORD}
+
+  # --- JPA / Hibernate -------------------------------------------------------
+  # O schema é criado exclusivamente pelo DDL em docs/db. O Hibernate não altera o banco.
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc.fetch_size: 50
+
+# --- DevQuiz -----------------------------------------------------------------
+# Parâmetros de geração de partidas
+# 1 correta + (N-1) incorretas
+devquiz:
+  partida:
+    alternativas-por-pergunta: 5
+    perguntas-padrao: 10
+    perguntas-maximo: 30
+
+  # Origens permitidas para o frontend (CORS). Restrinja em produção.
+  cors:
+    allowed-origin-patterns:
+      - "http://localhost:*"
+      - "http://127.0.0.1:*"
+
+  # Caches locais (Caffeine).
+  # REGRA: toda chave de cache do projeto deve ser declarada aqui, com o seu ttl.
+  # O nome tambem deve constar em CacheNomes (config/CacheNomes.java).
+  cache:
+    caches:
+      modos-jogo:
+        ttl: 1h
+        maximum-size: 100
+      categorias:
+        ttl: 10m
+        maximum-size: 500
+      niveis-dificuldade:
+        ttl: 10m
+        maximum-size: 100
+
+# --- Swagger / OpenAPI ------------------------------------------------------
+# UI:   http://localhost:8080/swagger-ui.html
+# JSON: http://localhost:8080/v3/api-docs
+# Desative em producao: DEVQUIZ_SWAGGER_ENABLED=false
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: ${DEVQUIZ_SWAGGER_ENABLED:true}
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: ${DEVQUIZ_SWAGGER_ENABLED:true}
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  default-produces-media-type: application/json
